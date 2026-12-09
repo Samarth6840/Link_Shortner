@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkPulse — URL Shortener &amp; Click Analytics</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <div class="brand">
+            <span class="logo-dot" aria-hidden="true"></span>
+            <h1>LinkPulse</h1>
+        </div>
+        <p class="subtitle">Shorten URLs, test redirects, and inspect click analytics.</p>
+    </header>
+
+    <main class="grid">
+        <!-- Shorten URL Card -->
+        <section class="card" aria-labelledby="shorten-heading">
+            <h2 id="shorten-heading">Shorten a URL</h2>
+            <form id="shorten-form" class="form" novalidate>
+                <label class="label" for="url-input">Destination URL</label>
+                <div class="input-row">
+                    <input
+                        id="url-input"
+                        name="url"
+                        type="url"
+                        placeholder="https://example.com/some/long/path"
+                        autocomplete="off"
+                        required
+                    >
+                    <button id="shorten-btn" type="submit" class="btn btn-primary">Shorten</button>
+                </div>
+            </form>
+
+            <div id="shorten-error" class="alert alert-error hidden" role="alert"></div>
+
+            <div id="shorten-result" class="result hidden" aria-live="polite">
+                <div class="result-row">
+                    <div>
+                        <div class="result-label">Short URL</div>
+                        <a id="result-short-url" class="short-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+                    </div>
+                    <div class="result-actions">
+                        <button id="copy-btn" type="button" class="btn btn-secondary">Copy</button>
+                        <button id="inspect-created-btn" type="button" class="btn btn-secondary">Analytics</button>
+                    </div>
+                </div>
+                <div class="result-meta">
+                    <span>Code: <code id="result-short-code"></code></span>
+                    <span class="truncate">Target: <span id="result-original-url"></span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Card -->
+        <section class="card" aria-labelledby="analytics-heading">
+            <div class="card-header">
+                <h2 id="analytics-heading">Click Analytics</h2>
+                <button id="refresh-analytics-btn" type="button" class="btn btn-ghost hidden">Refresh</button>
+            </div>
+            <form id="analytics-form" class="form" novalidate>
+                <label class="label" for="code-input">Short code or short URL</label>
+                <div class="input-row">
+                    <input
+                        id="code-input"
+                        name="shortCode"
+                        type="text"
+                        placeholder="e.g. aB3x9Kq or http://localhost:8080/aB3x9Kq"
+                        autocomplete="off"
+                        required
+                    >
+                    <button id="analytics-btn" type="submit" class="btn btn-primary">Inspect</button>
+                </div>
+            </form>
+
+            <div id="analytics-error" class="alert alert-error hidden" role="alert"></div>
+
+            <div id="analytics-result" class="hidden" aria-live="polite">
+                <div class="stats-bar">
+                    <div class="stat">
+                        <span class="stat-label">Short Code</span>
+                        <span id="analytics-code" class="stat-value mono"></span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Total Clicks</span>
+                        <span id="analytics-total" class="stat-value"></span>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Recent Clicks (latest 10)</h3>
+                <div id="clicks-empty" class="empty-state hidden">
+                    No clicks recorded yet. Click the short link and hit Refresh in a moment.
+                </div>
+                <div id="clicks-table-wrap" class="table-wrap hidden">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Clicked At</th>
+                            <th>Referrer</th>
+                            <th>User Agent</th>
+                        </tr>
+                        </thead>
+                        <tbody id="clicks-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Links Card -->
+        <section class="card card-full" aria-labelledby="recent-heading">
+            <div class="card-header">
+                <h2 id="recent-heading">Recent Links (This Browser)</h2>
+                <button id="clear-history-btn" type="button" class="btn btn-ghost hidden">Clear</button>
+            </div>
+            <div id="history-empty" class="empty-state">
+                Shortened links you create here will appear for quick access.
+            </div>
+            <ul id="history-list" class="history-list hidden"></ul>
+        </section>
+    </main>
+</div>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# LinkPulse
+# Link_Shortner
 
 LinkPulse is a small URL shortener with click analytics built with Spring Boot. It creates short codes for long URLs, redirects users quickly using Redis caching, and records click events asynchronously through RabbitMQ into MySQL.
 
@@ -120,7 +120,7 @@ All config is in `src/main/resources/application.yml`.
 
 ## Run the app
 ```bash
-cd /Users/walkover/Downloads/Learn_project
+cd ~/Downloads/Learn_project
 export DB_PASSWORD="${DB_PASSWORD:-}"   # set if your root MySQL user has a password
 mvn spring-boot:run
 ```
